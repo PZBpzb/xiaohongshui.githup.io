@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#b23128">
+<title>【过年走亲戚礼物测评｜一键选不踩雷】</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b8342b'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23fff3df' font-family='serif'%3E%E7%A4%BC%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --red:#b23b2e;
+    --red-deep:#96281f;
+    --red-ink:#7c2019;
+    --gold:#b88b4e;
+    --gold-deep:#9a6c33;
+    --gold-soft:#ecd7b8;
+    --cream:#f6efe4;
+    --paper:#fffdf9;
+    --ink:#2c201c;
+    --muted:#7e6b5e;
+    --line:#e5d7c7;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+    --shadow:0 16px 38px rgba(102,64,38,.09);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100vh;
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    background:
+      radial-gradient(ellipse at 18% 0%, rgba(255,251,244,.95) 0%, transparent 44%),
+      radial-gradient(ellipse at 100% 34%, rgba(236,215,194,.55) 0%, transparent 40%),
+      linear-gradient(180deg,#f7f0e5 0%,#f3ebdf 100%);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+  :focus-visible{outline:3px solid rgba(178,59,46,.35);outline-offset:2px}
+  [hidden]{display:none!important}
+
+  .page{max-width:700px;margin:0 auto;position:relative}
+
+  /* ===== 封面 ===== */
+  .cover{position:relative;padding:24px 18px 2px}
+  .cover-top{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .cover-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 13px;
+    border:1px solid #e4d5c5;
+    border-radius:999px;
+    background:rgba(255,252,247,.82);
+    color:#8c4234;
+    font-family:var(--serif);
+    font-size:12.5px;font-weight:700;line-height:1.4;
+    letter-spacing:.07em;
+    white-space:nowrap;
+    box-shadow:0 2px 8px rgba(100,60,35,.04);
+  }
+  .pill-dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(178,59,46,.11)}
+  .cover-seal{
+    position:relative;flex:0 0 auto;
+    width:50px;height:61px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border-radius:11px;
+    background:linear-gradient(155deg,#bf4436 0%,#99281f 100%);
+    color:#fff3df;
+    font-family:var(--serif);
+    font-size:18px;font-weight:800;line-height:1.22;
+    letter-spacing:.02em;
+    box-shadow:0 7px 15px rgba(122,37,27,.22),inset 0 0 0 2px rgba(255,236,204,.25);
+  }
+  .cover-seal::before{content:"";position:absolute;inset:4px;border:1px solid rgba(255,236,204,.35);border-radius:7px;pointer-events:none}
+  .cover-main{position:relative;margin-top:24px}
+  .cover-watermark{
+    position:absolute;right:0;top:-14px;z-index:0;
+    font-family:var(--serif);font-size:150px;font-weight:800;line-height:1;
+    color:#ab8e72;opacity:.11;
+    pointer-events:none;user-select:none;
+  }
+  .cover-title{position:relative;z-index:1;margin:0;font-family:var(--serif);color:var(--ink);letter-spacing:.01em}
+  .title-line{display:block;white-space:nowrap}
+  .title-line-1{
+    font-size:clamp(25px,7.5vw,36px);
+    font-weight:700;line-height:1.34;letter-spacing:.02em;color:#2b1f1b;
+  }
+  .title-line-1 > .title-bracket:first-child{margin-left:-6px}
+  .title-bracket{position:relative;top:-.03em;font-weight:400;font-size:.82em;color:#a17f57;letter-spacing:0}
+  .title-bar{position:relative;top:-.03em;margin-left:2px;font-weight:300;font-size:.88em;color:#b55a48}
+  .title-line-2{
+    margin-top:1px;
+    font-size:clamp(38px,10.8vw,52px);
+    font-weight:900;line-height:1.34;letter-spacing:.03em;color:#261b18;
+  }
+  .title-hit{position:relative;z-index:0;display:inline-block;padding:0 3px;color:var(--red)}
+  .title-hit::after{
+    content:"";position:absolute;left:-1px;right:-2px;bottom:4px;height:.27em;z-index:-1;
+    border-radius:55% 45% 60% 40%;
+    background:linear-gradient(90deg,#f1c3aa 0%,#f6d7c0 100%);
+    transform:rotate(-1.4deg);opacity:.9;
+  }
+  .cover-sub{
+    position:relative;z-index:1;
+    margin:15px 0 0;
+    font-family:var(--serif);
+    font-size:clamp(13.5px,3.7vw,16.5px);
+    font-weight:600;line-height:1.75;letter-spacing:.02em;color:#47362e;
+  }
+  .cover-meta{
+    position:relative;z-index:1;
+    margin:12px 0 0;
+    font-family:var(--serif);
+    font-size:12px;line-height:1.75;letter-spacing:.03em;color:#7f6b5d;
+  }
+  .cover-rule{
+    height:1px;margin:18px 0 16px;
+    background:linear-gradient(90deg,rgba(213,194,173,0) 0%,#d8c5b1 7%,#d8c5b1 93%,rgba(213,194,173,0) 100%);
+  }
+  .cover-quote{
+    position:relative;display:flex;align-items:flex-start;gap:7px;
+    padding:18px 17px 18px 18px;
+    border:1px solid rgba(224,209,192,.78);
+    border-radius:21px;
+    background:rgba(255,252,247,.9);
+    box-shadow:0 12px 26px rgba(102,64,38,.06);
+  }
+  .cover-quote::before{
+    content:"";position:absolute;left:0;top:15px;bottom:15px;width:3.5px;
+    border-radius:0 4px 4px 0;
+    background:linear-gradient(180deg,var(--red) 0%,#cb9358 100%);
+  }
+  .quote-mark{
+    flex:0 0 19px;height:28px;margin-top:-4px;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:38px;line-height:1;color:#b7493a;
+  }
+  .cover-quote p{
+    margin:0;
+    font-family:var(--serif);
+    font-size:14.5px;font-weight:600;line-height:1.85;letter-spacing:.02em;color:#3d2f29;
+  }
+
+  /* ===== 主体 ===== */
+  main{position:relative;z-index:2;padding:0 18px}
+  .section-head{margin:26px 2px 13px;padding:0 2px}
+  .section-kicker{
+    margin:0 0 3px;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:11px;font-weight:700;line-height:1.5;letter-spacing:.22em;color:#b18a55;
+  }
+  .section-title{
+    margin:0;
+    font-family:var(--serif);
+    font-size:clamp(21px,5.6vw,26px);
+    font-weight:800;line-height:1.45;letter-spacing:.02em;color:#281c18;
+  }
+
+  .card{
+    background:var(--paper);
+    border:1px solid rgba(211,180,140,.48);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+  }
+
+  /* ===== 问卷 ===== */
+  .quiz-card{padding:21px 18px 15px}
+  .quiz-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+  .q-cat{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 11px;
+    border-radius:999px;
+    background:#f8e7df;
+    color:var(--red-deep);
+    font-size:12px;font-weight:700;letter-spacing:.1em;
+  }
+  .q-cat::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .q-count{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.04em;white-space:nowrap}
+  .q-count b{font-family:Georgia,"Times New Roman",serif;font-size:18px;color:var(--ink);font-weight:700}
+  .progress-track{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-bottom:23px}
+  .progress-seg{height:4px;border-radius:999px;background:#efe3d5;transition:background-color .18s ease}
+  .progress-seg.done{background:var(--gold)}
+  .progress-seg.current{background:var(--red)}
+  .question{
+    margin:0 0 7px;
+    font-family:var(--serif);
+    font-size:clamp(20px,5.5vw,24px);
+    font-weight:800;
+    line-height:1.48;
+    letter-spacing:.01em;
+    color:var(--ink);
+  }
+  .q-hint{margin:0 0 17px;min-height:21px;font-size:13px;line-height:1.6;color:var(--muted)}
+  .options{display:flex;flex-direction:column;gap:10px}
+  .option{
+    display:flex;align-items:center;gap:12px;
+    width:100%;
+    padding:12px 14px;
+    border:1.5px solid #ebddce;
+    border-radius:16px;
+    background:#fffdf9;
+    color:var(--ink);
+    font-size:16px;
+    font-weight:600;
+    line-height:1.45;
+    text-align:left;
+    cursor:pointer;
+    transition:border-color .15s ease,background-color .15s ease,transform .1s ease,box-shadow .15s ease;
+  }
+  .option:hover{border-color:#d8b88f;background:#fffaf2}
+  .option:active{transform:scale(.992)}
+  .option.selected{
+    border-color:var(--red);
+    background:#fcf0e9;
+    box-shadow:0 0 0 3px rgba(184,52,43,.08);
+  }
+  .opt-letter{
+    flex:0 0 30px;height:30px;
+    display:grid;place-items:center;
+    border-radius:50%;
+    background:#f5eadd;
+    color:#93613a;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:13px;font-weight:700;
+    transition:background-color .15s ease,color .15s ease;
+  }
+  .option.selected .opt-letter{background:var(--red);color:#fff7ea}
+  .opt-text{flex:1;min-width:0}
+  .quiz-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:16px;padding-top:11px;
+    border-top:1px dashed #eadccd;
+    min-height:44px;
+  }
+  .back-btn{
+    padding:8px 6px;border:0;background:none;
+    color:var(--muted);
+    font-size:13.5px;font-weight:600;
+    cursor:pointer;
+  }
+  .back-btn:hover{color:var(--red)}
+  .back-btn:disabled{visibility:hidden;pointer-events:none}
+  .foot-hint{font-size:11.5px;color:#a18b7e;text-align:right;letter-spacing:.02em}
+
+  /* ===== 结果 ===== */
+  .result-wrap{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+  .result-card{padding:22px 17px 17px;position:relative;overflow:hidden}
+  .result-card::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:4px;
+    background:linear-gradient(90deg,#b8342b 0%,#c25c3f 56%,#d1a04f 100%);
+  }
+  .eyebrow{margin:0;font-family:var(--serif);font-size:11.5px;font-weight:700;letter-spacing:.2em;color:#b18a55}
+  .result-title{
+    display:flex;flex-wrap:wrap;align-items:baseline;
+    margin:7px 0 9px;
+    font-family:var(--serif);
+    font-size:clamp(23px,6.2vw,30px);
+    font-weight:800;
+    line-height:1.4;
+    color:var(--red-deep);
+    letter-spacing:.01em;
+  }
+  .result-title .title-tail{white-space:nowrap}
+  .result-sub{margin:0 0 14px;font-size:13.5px;line-height:1.65;color:var(--muted)}
+  .tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+  .tag{
+    display:inline-flex;align-items:center;
+    padding:5px 10px;
+    border-radius:999px;
+    background:#f7ecdf;
+    color:#6e4a32;
+    font-size:12px;font-weight:600;line-height:1.5;
+  }
+  .tag.red{background:#f8e3dc;color:var(--red-deep)}
+  .reason-box{
+    padding:13px 14px 14px;
+    border:1px solid #efdfc9;
+    border-radius:16px;
+    background:linear-gradient(135deg,#fcf2e5 0%,#fffaf3 100%);
+  }
+  .block-label{
+    display:inline-block;
+    margin-bottom:3px;
+    font-size:11.5px;font-weight:800;letter-spacing:.1em;
+    color:var(--red);
+  }
+  .reason-box p{margin:0;font-size:14px;line-height:1.78;color:#5a4439}
+
+  .gift-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:5px 4px 0}
+  .gift-head h3{margin:0;font-size:17.5px;font-weight:800;letter-spacing:.01em}
+  .gift-head span{font-size:12px;color:var(--muted);white-space:nowrap}
+  .gift-list,.result-grid{display:flex;flex-direction:column;gap:13px}
+  .gift-card{
+    position:relative;
+    padding:17px 15px 15px;
+    background:var(--paper);
+    border:1px solid rgba(211,180,140,.48);
+    border-radius:22px;
+    box-shadow:0 10px 26px rgba(112,58,35,.07);
+  }
+  .gift-card.top{
+    border-color:rgba(184,52,43,.36);
+    box-shadow:0 14px 32px rgba(146,50,35,.12);
+  }
+  .gift-top{display:flex;align-items:flex-start;gap:12px}
+  .gift-seal{
+    flex:0 0 43px;height:43px;
+    display:grid;place-items:center;
+    border-radius:13px;
+    background:var(--red);
+    color:#fff4df;
+    font-family:var(--serif);
+    font-size:20px;font-weight:700;
+    box-shadow:inset 0 0 0 2px rgba(255,235,200,.28);
+  }
+  .gift-card:not(.top) .gift-seal{
+    background:#f3e3d4;
+    color:#a0442f;
+    box-shadow:inset 0 0 0 1px rgba(184,52,43,.12);
+  }
+  .gift-main{flex:1;min-width:0}
+  .gift-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:3px}
+  .gift-badge{
+    padding:2px 7px;
+    border-radius:6px;
+    background:var(--red);
+    color:#fff7ea;
+    font-size:11px;font-weight:700;letter-spacing:.08em;line-height:1.7;
+  }
+  .gift-card:not(.top) .gift-badge{background:#8c7568}
+  .gift-price{
+    padding:2px 8px;
+    border-radius:6px;
+    background:#fbf0da;
+    color:#8f5c1e;
+    font-size:12.5px;font-weight:800;line-height:1.7;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .gift-name{margin:0;font-size:18.5px;font-weight:800;line-height:1.46;color:var(--ink);letter-spacing:.01em}
+  .mini-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+  .mini-tag{
+    padding:2px 8px;
+    border-radius:6px;
+    background:#f7efe5;
+    color:#7a5b46;
+    font-size:11.5px;font-weight:600;line-height:1.7;
+  }
+  .info-block p{margin:0;font-size:14px;line-height:1.74;color:#4c3931}
+  .info-block + .info-block{margin-top:8px}
+  .warn-block{
+    margin-top:11px;
+    padding:10px 12px 11px;
+    border-left:3px solid var(--gold);
+    border-radius:0 12px 12px 0;
+    background:#fbf4ec;
+  }
+  .warn-block .block-label{color:#9a682b;margin-bottom:2px}
+  .warn-block p{font-size:13.5px;line-height:1.7;color:#6b5549}
+
+  .tips-card{padding:19px 18px 18px}
+  .tips-card h3{margin:0;font-size:17px;font-weight:800;color:var(--ink)}
+  .tips-card > p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+  .tips-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .tips-list li{position:relative;padding-left:17px;font-size:13.5px;line-height:1.7;color:#5a4439}
+  .tips-list li::before{
+    content:"";position:absolute;left:1px;top:8px;
+    width:6px;height:6px;border-radius:50%;background:var(--gold);
+  }
+  .restart-btn{
+    display:block;width:100%;
+    padding:15px 18px;
+    border:0;border-radius:999px;
+    background:var(--red);
+    color:#fff8ed;
+    font-size:15px;font-weight:800;letter-spacing:.08em;
+    cursor:pointer;
+    box-shadow:0 10px 22px rgba(150,46,34,.2);
+    transition:background-color .15s ease,transform .1s ease;
+  }
+  .restart-btn:hover{background:var(--red-deep)}
+  .restart-btn:active{transform:scale(.995)}
+
+  /* ===== 使用说明 ===== */
+  .usage-card{
+    margin-top:22px;
+    padding:22px 18px 10px;
+    border-radius:24px;
+    background:linear-gradient(160deg,#fffdf9 0%,#fcf7ef 100%);
+  }
+  .usage-kicker{margin:0 0 4px;font-family:Georgia,"Times New Roman",serif;font-size:11px;font-weight:700;letter-spacing:.2em;color:#b18a55}
+  .usage-title{margin:0 0 12px;font-family:var(--serif);font-size:27px;font-weight:800;line-height:1.35;letter-spacing:.04em;color:#261b18}
+  .usage-list{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid #ebe0d3}
+  .usage-list li{display:flex;align-items:flex-start;gap:11px;padding:14px 0;border-top:1px solid #f0e6da;color:#46362e;font-family:var(--serif);font-size:15px;font-weight:600;line-height:1.7;letter-spacing:.02em}
+  .usage-list li:first-child{border-top:0}
+  .usage-num{flex:0 0 24px;font-family:Georgia,"Times New Roman",serif;font-size:14px;font-weight:700;line-height:1.8;letter-spacing:.04em;color:#a87636}
+  .usage-list li span:last-child{flex:1;min-width:0}
+
+  .site-footer{padding:18px 20px 32px;text-align:center;color:#8f7c6f;font-size:12px;line-height:1.8;letter-spacing:.03em}
+  .footer-mark{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:9px;font-family:var(--serif);font-size:13px;color:#7d6a5d;letter-spacing:.08em}
+  .footer-mark::before,.footer-mark::after{content:"";width:28px;height:1px;background:#cdbba8}
+  .site-footer p{margin:0}
+  .site-footer .footer-note{margin-top:3px;color:#a08d7f;font-size:11.5px}
+
+  /* ===== 小屏适配 ===== */
+  @media (max-width:360px){
+    .cover{padding-left:16px;padding-right:16px}
+    .cover-pill{font-size:12px;padding:7px 11px;gap:7px}
+    .cover-seal{width:46px;height:57px;font-size:17px}
+    .cover-quote{padding:16px 14px 16px 15px;gap:5px}
+    .quote-mark{flex-basis:17px;font-size:34px}
+    .cover-quote p{font-size:13.5px}
+    main{padding-left:14px;padding-right:14px}
+    .quiz-card{padding-left:15px;padding-right:15px}
+    .option{padding:11px 12px;font-size:15px;gap:10px}
+    .result-card{padding-left:14px;padding-right:14px}
+    .gift-card{padding-left:13px;padding-right:13px}
+    .usage-card{padding-left:15px;padding-right:15px}
+    .usage-list li{font-size:14.5px;gap:9px}
+  }
+  @media (min-width:760px){
+    .cover{padding:34px 24px 4px}
+    main{padding:0 24px}
+    .cover-main{margin-top:28px}
+    .cover-watermark{font-size:180px;right:8px;top:-24px}
+    .cover-quote{padding:22px 22px 22px 24px}
+    .cover-quote p{font-size:15.5px}
+    .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+    .result-grid .gift-card.top{grid-column:1 / -1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="cover">
+    <div class="cover-top">
+      <div class="cover-pill"><span class="pill-dot" aria-hidden="true"></span>新春走亲戚 · 送礼不踩雷</div>
+      <div class="cover-seal" aria-hidden="true"><span>年</span><span>礼</span></div>
+    </div>
+    <div class="cover-main">
+      <span class="cover-watermark" aria-hidden="true">年</span>
+      <h1 class="cover-title" aria-label="【过年走亲戚礼物测评｜一键选不踩雷】">
+        <span class="title-line title-line-1"><span class="title-bracket">【</span>过年走亲戚礼物测评<span class="title-bar">｜</span></span>
+        <span class="title-line title-line-2">一键选<span class="title-hit">不踩雷</span><span class="title-bracket">】</span></span>
+      </h1>
+      <p class="cover-sub">过年串门不踩雷，按预算 + 对象 + 忌口挑礼物</p>
+      <p class="cover-meta">12 道单选题 · 4 件适配礼物 · 避雷 + 搭配思路</p>
+    </div>
+    <div class="cover-rule" aria-hidden="true"></div>
+    <div class="cover-quote">
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <p>不知道过年给长辈、亲戚、小孩带什么？做完测评，自动匹配 4 件礼物清单，附带避雷提醒和搭配思路。</p>
+    </div>
+  </header>
+
+  <main>
+    <div id="quizSection">
+      <div class="section-head">
+        <p class="section-kicker">GIFT MATCH TEST</p>
+        <h2 class="section-title">花 1 分钟，选对过年礼</h2>
+      </div>
+      <section id="quizView" class="card quiz-card" aria-label="送礼测评问卷">
+        <div class="quiz-meta">
+          <span class="q-cat" id="qCategory">预算计划</span>
+          <span class="q-count"><b id="qCurrent">01</b> / 12</span>
+        </div>
+        <div class="progress-track" id="progressTrack" role="progressbar" aria-label="答题进度" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1"></div>
+        <h2 class="question" id="questionText"></h2>
+        <p class="q-hint" id="questionHint"></p>
+        <div class="options" id="options" role="group" aria-label="选项"></div>
+        <div class="quiz-foot">
+          <button type="button" class="back-btn" id="backBtn">← 上一题</button>
+          <span class="foot-hint">点击选项自动进入下一题</span>
+        </div>
+      </section>
+    </div>
+
+    <section id="resultView" class="result-wrap" aria-live="polite" hidden></section>
+
+    <section class="card usage-card" aria-label="使用说明">
+      <p class="usage-kicker">BEFORE YOU USE</p>
+      <h2 class="usage-title">使用说明</h2>
+      <ol class="usage-list">
+        <li><span class="usage-num">01</span><span>本工具为付费测评，一次购买可反复自测</span></li>
+        <li><span class="usage-num">02</span><span>结果仅为参考，可根据本地情况灵活调整</span></li>
+        <li><span class="usage-num">03</span><span>禁止转发链接、二次售卖</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-mark">测评工具｜春节送礼参考</div>
+    <p>本内容为付费测评工具，仅供购买者个人使用，<br>禁止二次分发、倒卖。</p>
+    <p class="footer-note">仅供参考，自行线下/线上购买。</p>
+  </footer>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  /* ================= 题库（12 道单选） ================= */
+  const QUESTIONS = [
+    { cat: '预算计划', q: '送礼预算区间？', hint: '先定预算，后面推荐的所有礼物都不会超出这个区间。', options: ['100以内', '100–200', '200–400', '400以上'] },
+    { cat: '送礼对象', q: '送礼对象是？', hint: '对象不同，稳妥的礼物完全不同。', options: ['长辈父母', '爷爷奶奶外公外婆', '表哥表姐同辈亲戚', '小孩晚辈'] },
+    { cat: '礼物偏好', q: '更偏向哪一类礼物？', hint: '凭第一感觉选，预算内都能搭出方案。', options: ['吃的年货礼盒', '养生滋补类', '居家实用好物', '体面好看礼盒'] },
+    { cat: '忌口情况', q: '对方有没有忌口/不能吃甜食？', hint: '涉及入口的礼物，这一步会严格避开雷区。', options: ['不吃甜食', '有其他忌口', '无忌口', '不清楚'] },
+    { cat: '体面程度', q: '送礼希望偏低调朴实，还是上档次有排面？', hint: '你希望这份礼看起来是什么感觉？', options: ['朴实实用', '中等体面', '高端好看', '性价比优先'] },
+    { cat: '养生习惯', q: '对方平时是否注重养生？', hint: '决定要不要往养生、滋补方向靠。', options: ['很注重养生', '偶尔养生', '不关注', '不清楚'] },
+    { cat: '家庭情况', q: '对方家里有没有小朋友？', hint: '家里有小朋友，结果里会多给一条顺手礼建议。', options: ['有小孩', '没有', '不清楚'] },
+    { cat: '送礼方式', q: '送礼是上门拜访，还是直接寄过去？', hint: '寄送会优先选耐运输、不易碎的礼物。', options: ['上门当面送', '快递寄送', '都有可能'] },
+    { cat: '包装偏好', q: '偏好包装简单，还是精致礼盒包装？', hint: '包装也是心意的一部分，按你的偏好来。', options: ['简单实惠', '精致礼盒', '无所谓'] },
+    { cat: '健康情况', q: '对方是否有高血压、糖尿病这类基础问题？', hint: '有基础问题或不清楚时，会优先推荐不入口的稳妥款。', options: ['有', '没有', '不清楚'] },
+    { cat: '保质期', q: '想要礼物保质期久一点，还是新鲜短保食品？', hint: '按对方家里的存放习惯和你的送礼时间来选。', options: ['保质期长，方便存放', '新鲜生鲜食品', '都可以'] },
+    { cat: '核心诉求', q: '送礼诉求优先哪一点？', hint: '最后一步，告诉我们你最在意什么。', options: ['不容易踩雷、稳妥不出错', '性价比高', '对方能经常用到', '好看拿得出手'] }
+  ];
+
+  const BUDGETS = [
+    { name: '100元以内', short: '100 元内', min: 0, max: 100 },
+    { name: '100–200元', short: '100–200 元', min: 100, max: 200 },
+    { name: '200–400元', short: '200–400 元', min: 200, max: 400 },
+    { name: '400元以上', short: '400 元以上', min: 400, max: 800 }
+  ];
+  const AUDIENCE = [
+    { name: '长辈父母', short: '长辈父母', who: '送爸妈' },
+    { name: '爷爷奶奶外公外婆', short: '爷爷奶奶/外公外婆', who: '送家中老人' },
+    { name: '表哥表姐同辈亲戚', short: '同辈亲戚', who: '送同辈亲戚' },
+    { name: '小孩晚辈', short: '小朋友', who: '送小朋友' }
+  ];
+  const CATS = [
+    { name: '吃的年货礼盒', short: '年货礼盒' },
+    { name: '养生滋补类', short: '养生滋补' },
+    { name: '居家实用好物', short: '居家实用' },
+    { name: '体面好看礼盒', short: '体面礼盒' }
+  ];
+
+  /* ================= 礼物库 =================
+     prices 对应预算档 A/B/C/D；cats 对应四类偏好；aud 对应四类人群。
+     diet: label=需看配料表的常规食品，sweet=甜食，savory=高盐腌腊，fruit=生鲜水果，free=非入口。
+  */
+  const GIFTS = [
+    {
+      id: 'nuts', name: '原味坚果年货礼盒', glyph: '果', group: 'food', cats: [0, 3],
+      prices: ['¥59–89', '¥118–168', '¥228–328', '¥428–598'],
+      aud: [3, 3, 4, 3],
+      stats: { health: 3, practical: 2, present: 3, value: 3, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 2, box: 4, premium: 2, ship: 5 },
+      diet: 'label', kidOnly: false, fragile: false, medical: false,
+      why: '原味坚果老少都能吃，红色礼盒自带年味，上门提着体面，寄送也不怕压。',
+      warn: '选原味、无盐、少糖款；坚果过敏或吞咽困难的老人慎选，开封后注意防潮。'
+    },
+    {
+      id: 'pastry', name: '老字号中式糕点礼盒', glyph: '糕', group: 'food', cats: [0, 3],
+      prices: ['¥49–89', '¥108–168', '¥218–328', '¥428–598'],
+      aud: [3, 3, 3, 3],
+      stats: { health: 0, practical: 1, present: 4, value: 2, safe: 2, fun: 1, shelf: 3, fresh: 0, simple: 2, box: 5, premium: 3, ship: 2 },
+      diet: 'sweet', kidOnly: false, fragile: true, medical: false,
+      why: '老字号点心颜色喜庆、开盒就能分着吃，走亲戚有“年味”，长辈小孩都认得。',
+      warn: '糖油不低，不吃甜食、控糖或糖尿病家庭避开；酥点易碎，快递要加固并看保质期。'
+    },
+    {
+      id: 'mushroom', name: '山珍菌菇干货礼盒', glyph: '菌', group: 'food', cats: [0, 2],
+      prices: ['¥59–99', '¥118–178', '¥218–338', '¥428–598'],
+      aud: [4, 4, 2, 0],
+      stats: { health: 3, practical: 4, present: 2, value: 4, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 4, box: 3, premium: 2, ship: 4 },
+      diet: 'label', kidOnly: false, fragile: false, medical: false,
+      why: '香菇、木耳、银耳这类干货家家做饭用得上，耐放、不挑甜咸，送给常下厨的长辈很实在。',
+      warn: '看配料表与产地，避开硫熏味重的货；菌菇过敏或痛风人群慎选，泡发方法要写清楚。'
+    },
+    {
+      id: 'rice', name: '新米杂粮礼盒', glyph: '米', group: 'food', cats: [0, 2],
+      prices: ['¥49–89', '¥108–178', '¥218–338', '¥428–598'],
+      aud: [4, 4, 2, 0],
+      stats: { health: 3, practical: 5, present: 1, value: 5, safe: 5, fun: 0, shelf: 5, fresh: 0, simple: 5, box: 2, premium: 1, ship: 2 },
+      diet: 'label', kidOnly: false, fragile: false, medical: false,
+      why: '米面杂粮是天天要吃的东西，预算再紧也送得出手，适合讲究过日子的长辈。',
+      warn: '份量重、运费可能不低，寄送前确认地址能送货上门；选真空包装、当季新米，别买散装无标签的。'
+    },
+    {
+      id: 'oliveoil', name: '特级初榨橄榄油礼盒', glyph: '油', group: 'food', cats: [0, 2, 1],
+      prices: [null, '¥118–178', '¥218–348', '¥428–598'],
+      aud: [4, 4, 2, 0],
+      stats: { health: 4, practical: 4, present: 3, value: 3, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 2, box: 3, premium: 3, ship: 3 },
+      diet: 'label', kidOnly: false, fragile: false, medical: false,
+      why: '炒菜凉拌都用得上，比糖果点心更健康，双瓶礼盒看起来也够体面。',
+      warn: '配料表只写“特级初榨橄榄油”更稳；玻璃瓶怕摔，快递要加固；三高人群也要控油，别信“降三高”宣传。'
+    },
+    {
+      id: 'tea', name: '茶叶礼盒（红茶/乌龙/普洱）', glyph: '茶', group: 'health', cats: [0, 1, 3],
+      prices: [null, '¥118–198', '¥228–398', '¥428–698'],
+      aud: [4, 4, 3, 0],
+      stats: { health: 3, practical: 2, present: 4, value: 2, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 2, box: 5, premium: 4, ship: 4 },
+      diet: 'label', kidOnly: false, fragile: false, medical: false,
+      why: '茶礼是走亲戚的“安全牌”，有礼盒、有保质期，长辈同辈都认；边喝边聊，年味就出来了。',
+      warn: '选正规品牌、看生产日期与产地，别买三无“养生茶”；失眠、胃敏感的人少喝浓茶，服药期间先问医生。'
+    },
+    {
+      id: 'ejiao', name: '阿胶糕礼盒', glyph: '胶', group: 'health', cats: [1, 0, 3],
+      prices: [null, '¥128–198', '¥228–398', '¥428–698'],
+      aud: [3, 2, 3, 0],
+      stats: { health: 4, practical: 1, present: 4, value: 1, safe: 1, fun: 0, shelf: 4, fresh: 0, simple: 1, box: 5, premium: 4, ship: 3 },
+      diet: 'sweet', kidOnly: false, fragile: false, medical: false,
+      why: '红色礼盒精致，有“滋补”心意，送注重养生的女性长辈或同辈比较讨巧。',
+      warn: '含糖量常不低，不吃甜食、糖尿病或控糖人群避开；孕产期、经期或服抗凝药者先问医生，别把它当药。'
+    },
+    {
+      id: 'honey', name: '蜂蜜礼盒', glyph: '蜜', group: 'health', cats: [0, 1],
+      prices: ['¥59–99', '¥118–178', '¥218–298', null],
+      aud: [3, 3, 2, 0],
+      stats: { health: 4, practical: 3, present: 3, value: 4, safe: 2, fun: 0, shelf: 5, fresh: 0, simple: 3, box: 4, premium: 2, ship: 4 },
+      diet: 'sweet', kidOnly: false, fragile: false, medical: false,
+      why: '蜂蜜耐放、家家能用，冲水或做菜都方便，价格也温和。',
+      warn: '本质是糖，糖尿病、控糖或不吃甜食的家庭不要送；1 岁以下婴儿禁食蜂蜜；选有检测报告的正规品牌。'
+    },
+    {
+      id: 'ginseng', name: '西洋参切片礼盒', glyph: '参', group: 'health', cats: [1, 3],
+      prices: [null, '¥158–198', '¥228–398', '¥428–698'],
+      aud: [4, 4, 2, 0],
+      stats: { health: 5, practical: 1, present: 4, value: 1, safe: 2, fun: 0, shelf: 5, fresh: 0, simple: 1, box: 4, premium: 4, ship: 4 },
+      diet: 'label', kidOnly: false, fragile: false, medical: true,
+      why: '西洋参是认知度高的滋补品，礼盒体面，适合送注重养生且预算充足的长辈。',
+      warn: '不是药，不能替代治疗；正在服降压药、抗凝药，或感冒发热、孕期人群先咨询医生；只在对方基础病情况明确时推荐。'
+    },
+    {
+      id: 'birdnest', name: '即食燕窝礼盒', glyph: '燕', group: 'health', cats: [1, 3],
+      prices: [null, null, '¥258–398', '¥468–798'],
+      aud: [3, 3, 4, 0],
+      stats: { health: 3, practical: 1, present: 5, value: 1, safe: 2, fun: 0, shelf: 4, fresh: 0, simple: 1, box: 5, premium: 5, ship: 3 },
+      diet: 'sweet', kidOnly: false, fragile: false, medical: false,
+      why: '包装精致、开盖即食，送注重保养的长辈或同辈很有“贵重感”，适合高预算。',
+      warn: '很多款加冰糖，糖尿病、控糖或不吃甜食的家庭避开；看固形物含量和溯源码，别买三无产品，也别把它当“神药”。'
+    },
+    {
+      id: 'fruit', name: '当季水果礼盒（脐橙/苹果/车厘子）', glyph: '鲜', group: 'food', cats: [0, 3],
+      prices: ['¥59–99', '¥118–198', '¥228–398', '¥428–698'],
+      aud: [3, 3, 4, 4],
+      stats: { health: 3, practical: 1, present: 4, value: 2, safe: 3, fun: 1, shelf: 1, fresh: 5, simple: 2, box: 3, premium: 3, ship: 2 },
+      diet: 'fruit', kidOnly: false, fragile: false, medical: false,
+      why: '水果谁都能吃，颜色鲜亮、上门提着喜庆；选当季产地直发，比硬凑的礼盒更有心意。',
+      warn: '生鲜怕磕碰和压货，寄送优先顺丰/同城/产地直发并确认春节停运时间；糖尿病或控糖人群选低糖水果并控量。'
+    },
+    {
+      id: 'curedmeat', name: '腊味礼盒（腊肠/腊肉/火腿）', glyph: '腊', group: 'food', cats: [0, 3],
+      prices: [null, '¥118–188', '¥228–368', '¥428–598'],
+      aud: [3, 3, 2, 0],
+      stats: { health: 1, practical: 3, present: 3, value: 2, safe: 1, fun: 0, shelf: 5, fresh: 0, simple: 2, box: 3, premium: 2, ship: 4 },
+      diet: 'savory', kidOnly: false, fragile: false, medical: false,
+      why: '腊味是很多地方的年货硬菜，红红火火挂起来很有年味，送会做饭的长辈或同辈很应景。',
+      warn: '高盐高脂，高血压、三高或需要控盐的人不要送；认准真空包装和生产日期，有哈喇味或胀袋不能要。'
+    },
+    {
+      id: 'kidsnack', name: '儿童零食大礼包（少糖版）', glyph: '童', group: 'food', cats: [0, 3],
+      prices: ['¥59–99', '¥118–168', '¥228–298', null],
+      aud: [0, 0, 1, 5],
+      stats: { health: 0, practical: 1, present: 3, value: 3, safe: 2, fun: 5, shelf: 4, fresh: 0, simple: 2, box: 3, premium: 2, ship: 4 },
+      diet: 'sweet', kidOnly: true, fragile: false, medical: false,
+      why: '小朋友收到零食大礼包最开心，包装热闹，价格也容易控制在预算内。',
+      warn: '先看配料表，避开高糖高盐、代可可脂和过多添加剂；3 岁以下慎选小颗粒防呛噎；不吃甜食或控糖家庭换积木、文具。'
+    },
+    {
+      id: 'sesame', name: '无糖黑芝麻核桃粉礼盒', glyph: '芝', group: 'health', cats: [0, 1],
+      prices: ['¥49–89', '¥108–168', '¥218–318', null],
+      aud: [4, 4, 2, 0],
+      stats: { health: 4, practical: 3, present: 1, value: 4, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 4, box: 2, premium: 1, ship: 3 },
+      diet: 'label', kidOnly: false, fragile: false, medical: false,
+      why: '配料干净的芝麻核桃粉，冲一碗就能当早餐或加餐，耐放又比保健品实在。',
+      warn: '一定选不加糖款并看配料表；坚果过敏、吞咽困难或容易呛咳的老人慎选；开封后密封防潮。'
+    },
+    {
+      id: 'kidsmilk', name: '儿童纯牛奶礼盒', glyph: '奶', group: 'food', cats: [0, 1, 2],
+      prices: ['¥49–79', '¥108–168', null, null],
+      aud: [1, 1, 1, 5],
+      stats: { health: 4, practical: 3, present: 2, value: 3, safe: 4, fun: 2, shelf: 4, fresh: 0, simple: 3, box: 3, premium: 1, ship: 3 },
+      diet: 'label', kidOnly: true, fragile: false, medical: false,
+      why: '整箱纯牛奶家家喝得上，早餐或睡前都能喝，比花哨饮料更让家长放心。',
+      warn: '看配料表只有“生牛乳”，别买含糖乳饮料；乳糖不耐或牛奶蛋白过敏的孩子避开；算好保质期。'
+    },
+    {
+      id: 'footbath', name: '艾草足浴包礼盒', glyph: '泡', group: 'health', cats: [2, 1],
+      prices: ['¥49–79', '¥108–158', '¥218–288', null],
+      aud: [3, 4, 2, 0],
+      stats: { health: 4, practical: 4, present: 2, value: 4, safe: 5, fun: 0, shelf: 5, fresh: 0, simple: 4, box: 3, premium: 1, ship: 4 },
+      diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '泡脚是长辈愿意坚持的小习惯，艾草包不入口、不挑忌口，冬天用正合适。',
+      warn: '选成分标注清楚、有正规生产信息的品牌；皮肤破损、严重静脉曲张或对艾草过敏者慎用；别宣称治病。'
+    },
+    {
+      id: 'healthpot', name: '多功能养生壶礼盒', glyph: '壶', group: 'home', cats: [2, 1],
+      prices: [null, '¥128–188', '¥238–348', '¥428–528'],
+      aud: [3, 3, 2, 0],
+      stats: { health: 4, practical: 4, present: 3, value: 3, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 2, box: 4, premium: 3, ship: 3 },
+      diet: 'free', kidOnly: false, fragile: true, medical: false,
+      why: '煮花茶、银耳汤、杂粮粥都用得上，比单送吃的使用周期更长，适合注重养生的长辈。',
+      warn: '优先选大品牌、带防干烧和正规售后；玻璃壶体怕摔，快递要加固；厨房小或已有类似电器先确认。'
+    },
+    {
+      id: 'tableware', name: '陶瓷餐具礼盒', glyph: '器', group: 'home', cats: [2, 3],
+      prices: ['¥69–99', '¥128–188', '¥228–368', '¥428–598'],
+      aud: [3, 3, 3, 0],
+      stats: { health: 0, practical: 3, present: 5, value: 2, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 1, box: 5, premium: 4, ship: 1 },
+      diet: 'free', kidOnly: false, fragile: true, medical: false,
+      why: '碗碟是乔迁新年的应景礼，红金配色喜气，摆上桌就用得到，体面又不挑忌口。',
+      warn: '陶瓷易碎，快递必须加固并保价；提前了解对方家里是否缺餐具、喜欢什么风格；别买釉色过于鲜艳的低价货。'
+    },
+    {
+      id: 'thermos', name: '保温杯礼盒', glyph: '杯', group: 'home', cats: [2, 3, 1],
+      prices: ['¥59–99', '¥118–188', '¥228–328', '¥428–528'],
+      aud: [3, 4, 3, 1],
+      stats: { health: 2, practical: 5, present: 3, value: 4, safe: 5, fun: 0, shelf: 5, fresh: 0, simple: 3, box: 4, premium: 2, ship: 5 },
+      diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '保温杯是冬天的高频刚需，不挑忌口、不怕快递，红色或金色礼盒也够体面。',
+      warn: '选 304/316 不锈钢、正规品牌，别贪便宜买异味大的；送长辈选轻量弹盖款，送小朋友选儿童专用款。'
+    },
+    {
+      id: 'bedding', name: 'A类纯棉四件套礼盒', glyph: '眠', group: 'home', cats: [2, 3],
+      prices: [null, '¥158–198', '¥258–398', '¥428–598'],
+      aud: [3, 2, 3, 1],
+      stats: { health: 0, practical: 4, present: 4, value: 2, safe: 5, fun: 0, shelf: 5, fresh: 0, simple: 2, box: 4, premium: 3, ship: 3 },
+      diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '四件套是实打实的居家好物，礼盒装看着上档次，适合送关系近的长辈或同辈。',
+      warn: '先确认床品尺寸和对方喜欢的颜色，避免花色翻车；认准 A 类安全标准与成分标，别信“全棉”却无标签的低价货。'
+    },
+    {
+      id: 'massager', name: '肩颈按摩仪礼盒', glyph: '按', group: 'home', cats: [1, 2, 3],
+      prices: [null, '¥158–198', '¥238–398', '¥428–698'],
+      aud: [3, 4, 3, 0],
+      stats: { health: 4, practical: 3, present: 4, value: 2, safe: 3, fun: 0, shelf: 5, fresh: 0, simple: 1, box: 4, premium: 3, ship: 4 },
+      diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '久坐、看电视都能用，送长辈或上班的同辈都贴心，包装也拿得出手。',
+      warn: '选正规品牌并保留售后；颈椎病严重、骨质疏松或装有起搏器的人先问医生；别买三无“理疗神器”。'
+    },
+    {
+      id: 'aroma', name: '家居香氛礼盒', glyph: '香', group: 'pretty', cats: [3, 2],
+      prices: ['¥69–99', '¥118–188', '¥238–368', '¥428–598'],
+      aud: [1, 0, 4, 0],
+      stats: { health: 0, practical: 1, present: 5, value: 1, safe: 3, fun: 0, shelf: 5, fresh: 0, simple: 1, box: 5, premium: 4, ship: 3 },
+      diet: 'free', kidOnly: false, fragile: true, medical: false,
+      why: '香氛礼盒颜值高、拍照好看，送同辈亲戚或新家很应景，属于“拆开就开心”的体面小礼。',
+      warn: '香味很私人，选木质、柑橘等中性香更稳；玻璃瓶怕碎，快递加固；有婴幼儿、宠物或呼吸道敏感的家庭慎送。'
+    },
+    {
+      id: 'teaset', name: '茶具/茶盘礼盒', glyph: '盏', group: 'pretty', cats: [3, 2, 1],
+      prices: [null, '¥128–198', '¥228–398', '¥428–698'],
+      aud: [3, 4, 3, 0],
+      stats: { health: 2, practical: 2, present: 5, value: 1, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 1, box: 5, premium: 5, ship: 1 },
+      diet: 'free', kidOnly: false, fragile: true, medical: false,
+      why: '茶具自带“坐下来聊聊天”的仪式感，红金或素雅礼盒都体面，适合送爱喝茶的长辈或同辈。',
+      warn: '陶瓷、玻璃易碎，必须加固包装；先确认对方平时喝不喝茶、家里有没有茶具；别买无品牌、釉面粗糙的低价套组。'
+    },
+    {
+      id: 'scarf', name: '羊毛围巾礼盒', glyph: '巾', group: 'pretty', cats: [3, 2],
+      prices: [null, '¥128–198', '¥228–398', '¥428–698'],
+      aud: [3, 3, 3, 0],
+      stats: { health: 0, practical: 3, present: 4, value: 2, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 2, box: 4, premium: 4, ship: 4 },
+      diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '冬天围巾是应季的体面礼，礼盒包装有分量，送长辈保暖、送同辈也时髦。',
+      warn: '颜色选驼色、灰色、米白或正红更稳；看成分标，别把“仿羊绒”当纯羊绒；贴身衣物类确认可退换。'
+    },
+    {
+      id: 'lamp', name: '护眼台灯礼盒', glyph: '灯', group: 'home', cats: [2, 3],
+      prices: [null, '¥128–198', '¥228–398', '¥428–598'],
+      aud: [1, 1, 2, 5],
+      stats: { health: 4, practical: 5, present: 2, value: 3, safe: 5, fun: 1, shelf: 5, fresh: 0, simple: 3, box: 3, premium: 2, ship: 4 },
+      diet: 'free', kidOnly: true, fragile: false, medical: false,
+      why: '写作业、阅读都用得上，比零食玩具更让家长认可，护眼属性也实用。',
+      warn: '认准国标 AA 级照度、无频闪和正规品牌；别买几十块的“护眼灯”；颜色和款式选中性，适合男孩女孩。'
+    },
+    {
+      id: 'blocks', name: '儿童积木/磁力片礼盒', glyph: '积', group: 'home', cats: [2, 3],
+      prices: ['¥69–99', '¥128–198', '¥228–328', '¥428–598'],
+      aud: [0, 0, 0, 5],
+      stats: { health: 0, practical: 2, present: 3, value: 3, safe: 5, fun: 5, shelf: 5, fresh: 0, simple: 2, box: 4, premium: 2, ship: 4 },
+      diet: 'free', kidOnly: true, fragile: false, medical: false,
+      why: '积木和磁力片能玩很久，比零食更耐放，也比普通玩具更锻炼动手能力，家长通常不反对。',
+      warn: '认准 3C 认证和适龄标识；低龄儿童避开小零件防误吞；买大品牌，磁力片要选超声焊接防脱落款。'
+    },
+    {
+      id: 'scooter', name: '儿童滑板车/平衡车', glyph: '车', group: 'home', cats: [2, 3],
+      prices: [null, null, '¥238–398', '¥428–698'],
+      aud: [0, 0, 0, 5],
+      stats: { health: 3, practical: 3, present: 4, value: 2, safe: 4, fun: 5, shelf: 5, fresh: 0, simple: 1, box: 3, premium: 3, ship: 2 },
+      diet: 'free', kidOnly: true, fragile: false, medical: false,
+      why: '大件玩具仪式感足，小朋友收到会开心，适合预算 200 元以上、想送“大礼”的场景。',
+      warn: '按身高体重选型号，认准 3C 认证；确认对方家里有地方放、家长同意；头盔护具一起送更稳妥，快递可能较大件。'
+    },
+    {
+      id: 'stationery', name: '儿童绘画文具礼盒', glyph: '画', group: 'home', cats: [2, 3],
+      prices: ['¥59–99', '¥108–188', '¥228–338', null],
+      aud: [0, 0, 0, 5],
+      stats: { health: 0, practical: 4, present: 3, value: 4, safe: 5, fun: 4, shelf: 5, fresh: 0, simple: 3, box: 3, premium: 1, ship: 4 },
+      diet: 'free', kidOnly: true, fragile: false, medical: false,
+      why: '画笔、手工材料是小朋友的高频消耗品，礼盒装拿得出手，家长也觉得比零食省心。',
+      warn: '选无毒环保、符合学生用品安全标准的产品；避开香味过浓的文具；按年龄选，别给低龄儿童买细小零件。'
+    },
+    /* —— 扩展礼物库：第 29–39 款 —— */
+    { id: 'coffee', name: '精品挂耳咖啡礼盒', glyph: '啡', group: 'food', cats: [0, 3], prices: ['¥59–89', '¥118–178', '¥228–348', '¥428–598'], aud: [1, 0, 4, 0], stats: { health: 1, practical: 2, present: 4, value: 2, safe: 4, fun: 1, shelf: 5, fresh: 0, simple: 2, box: 5, premium: 3, ship: 5 }, diet: 'label', kidOnly: false, fragile: false, medical: false,
+      why: '挂耳咖啡比普通速溶多一分仪式感，礼盒装年轻同辈愿意晒，轻便也不怕快递压。',
+      warn: '咖啡因敏感、失眠、胃不好或孕期人群慎送；选生产日期新的正规品牌，受潮结块或没有中文标签的别买。' },
+    { id: 'oat', name: '无添加燕麦谷物早餐礼盒', glyph: '麦', group: 'food', cats: [0, 1], prices: ['¥49–89', '¥108–168', '¥218–298', null], aud: [3, 4, 2, 0], stats: { health: 4, practical: 4, present: 2, value: 4, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 4, box: 3, premium: 1, ship: 3 }, diet: 'label', kidOnly: false, fragile: false, medical: false,
+      why: '燕麦、谷物脆是早餐常备，比糕点耐放，送长辈或忙工作的同辈都实在。',
+      warn: '看配料表选无添加糖、坚果不过量的款；乳糖不耐或麸质过敏者避开含奶/小麦款；开封后注意防潮。' },
+    { id: 'driedfruit', name: '新疆红枣枸杞礼盒', glyph: '枣', group: 'health', cats: [0, 1, 3], prices: ['¥49–89', '¥108–168', '¥218–328', '¥428–598'], aud: [3, 4, 3, 0], stats: { health: 4, practical: 2, present: 3, value: 3, safe: 2, fun: 0, shelf: 5, fresh: 0, simple: 2, box: 4, premium: 2, ship: 4 }, diet: 'sweet', kidOnly: false, fragile: false, medical: false,
+      why: '红枣枸杞是认知度高的年货滋补组合，泡水煮粥都用得上，红色礼盒也喜庆。',
+      warn: '红枣含糖高，糖尿病、控糖或不吃甜食的家庭不要送；枸杞每天一小把即可，感冒发热或正在服药的人先问医生。' },
+    { id: 'seafood', name: '海味干货礼盒（干贝/虾米/花菇）', glyph: '海', group: 'food', cats: [0, 3], prices: [null, null, '¥228–398', '¥428–698'], aud: [3, 3, 2, 0], stats: { health: 2, practical: 3, present: 4, value: 1, safe: 2, fun: 0, shelf: 5, fresh: 0, simple: 2, box: 4, premium: 4, ship: 4 }, diet: 'savory', kidOnly: false, fragile: false, medical: false,
+      why: '干贝、虾米、花菇是煲汤提鲜的硬货，礼盒看起来有分量，送常做饭的长辈很体面。',
+      warn: '海味过敏、痛风或高尿酸人群不要送，高血压/控盐人群慎选；看干货干爽无霉、盐分和添加剂，别买散装无标签的。' },
+    { id: 'camellia', name: '有机山茶油礼盒', glyph: '山', group: 'food', cats: [0, 2, 1], prices: [null, '¥128–198', '¥238–368', '¥428–598'], aud: [3, 3, 2, 0], stats: { health: 4, practical: 4, present: 3, value: 2, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 2, box: 3, premium: 3, ship: 3 }, diet: 'label', kidOnly: false, fragile: false, medical: false,
+      why: '山茶油是很多南方家庭认的“好油”，炒菜香、烟点高，送长辈比糖果点心更贴心。',
+      warn: '选压榨一级、配料表只有山茶油的产品；玻璃/铁罐防漏，快递加固；三高人群同样要控油，别信治病宣传。' },
+    { id: 'cookie', name: '进口黄油曲奇礼盒', glyph: '曲', group: 'food', cats: [0, 3], prices: [null, '¥108–168', '¥228–338', '¥428–598'], aud: [2, 2, 4, 3], stats: { health: 0, practical: 1, present: 5, value: 1, safe: 2, fun: 2, shelf: 4, fresh: 0, simple: 1, box: 5, premium: 4, ship: 2 }, diet: 'sweet', kidOnly: false, fragile: true, medical: false,
+      why: '蓝罐曲奇知名度高、开盒就能分着吃，送同辈或家里有小孩的场景很讨喜。',
+      warn: '高糖高油，不吃甜食、糖尿病或控糖家庭避开；铁罐易压瘪、酥饼易碎，快递要加固并看保质期。' },
+    { id: 'chocolate', name: '品牌巧克力礼盒', glyph: '巧', group: 'food', cats: [0, 3], prices: ['¥59–99', '¥118–198', '¥228–398', '¥428–698'], aud: [2, 1, 4, 4], stats: { health: 0, practical: 1, present: 5, value: 1, safe: 2, fun: 3, shelf: 4, fresh: 0, simple: 1, box: 5, premium: 4, ship: 2 }, diet: 'sweet', kidOnly: false, fragile: false, medical: false,
+      why: '巧克力礼盒节日感强、包装好看，送同辈亲戚或小朋友容易收获笑脸，预算档位也好选。',
+      warn: '高糖高脂，不吃甜食、糖尿病或控糖家庭避开；含坚果/乳制品，过敏人群看清配料；天热易融化，认准正规渠道和可可脂。' },
+    { id: 'milk', name: '中老年高钙纯牛奶礼盒', glyph: '纯', group: 'food', cats: [0, 1, 2], prices: ['¥49–79', '¥108–158', '¥218–298', null], aud: [4, 4, 2, 0], stats: { health: 4, practical: 4, present: 2, value: 4, safe: 5, fun: 0, shelf: 4, fresh: 0, simple: 3, box: 3, premium: 1, ship: 3 }, diet: 'label', kidOnly: false, fragile: false, medical: false,
+      why: '整箱高钙纯牛奶家家喝得上，早餐睡前都方便，比花哨保健品更日常、更少踩雷。',
+      warn: '看配料表只有生牛乳、蛋白质含量达标，别买含糖乳饮料；乳糖不耐或牛奶蛋白过敏避开；算好保质期。' },
+    { id: 'bloodpressure', name: '上臂式电子血压计礼盒', glyph: '压', group: 'health', cats: [1, 2], prices: [null, '¥158–198', '¥238–398', '¥428–698'], aud: [4, 4, 1, 0], stats: { health: 5, practical: 4, present: 2, value: 2, safe: 5, fun: 0, shelf: 5, fresh: 0, simple: 3, box: 3, premium: 2, ship: 4 }, diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '不入口、不挑忌口，对方有血压基础问题时，家用血压计比吃不准的保健品更实用、更稳妥。',
+      warn: '选正规品牌上臂式机型并保留售后，腕式误差相对大；不能替代医院诊断和用药，已确诊者按医生方案治疗。' },
+    { id: 'toothbrush', name: '声波电动牙刷礼盒', glyph: '牙', group: 'health', cats: [1, 2, 3], prices: [null, '¥128–198', '¥228–398', '¥428–598'], aud: [3, 2, 4, 0], stats: { health: 4, practical: 4, present: 4, value: 2, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 2, box: 4, premium: 3, ship: 4 }, diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '电动牙刷是每天早晚都用得上的实用健康礼，礼盒体面、寄送不怕压，送长辈或同辈都合适。',
+      warn: '牙龈敏感、牙周病或正在正畸的人先问牙医；选正规品牌和软毛刷头，送长辈选按键少、续航长的款式。' },
+    { id: 'eyemask', name: '蒸汽热敷眼罩礼盒', glyph: '眼', group: 'health', cats: [1, 2, 3], prices: ['¥49–89', '¥108–168', '¥228–298', null], aud: [2, 2, 4, 0], stats: { health: 3, practical: 3, present: 3, value: 3, safe: 5, fun: 0, shelf: 5, fresh: 0, simple: 3, box: 3, premium: 1, ship: 4 }, diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '热敷眼罩是看手机、看电视后的小放松，不入口、不挑忌口，百元内也能送出体贴感。',
+      warn: '选正规品牌、温度可控的产品；眼部有炎症、术后或糖尿病感觉减退者慎用；别买三无“发热眼罩”，别戴着睡觉。' },
+    /* —— 扩展礼物库：第 40–49 款 —— */
+    { id: 'heatpad', name: '电热艾草热敷盐袋', glyph: '暖', group: 'health', cats: [1, 2], prices: ['¥59–99', '¥118–168', '¥228–298', null], aud: [3, 4, 2, 0], stats: { health: 4, practical: 4, present: 2, value: 4, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 4, box: 3, premium: 1, ship: 3 }, diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '腰背、肩颈受凉时敷一敷很舒服，不入口、耐存放，适合送怕冷的长辈，预算也容易控制。',
+      warn: '选带自动断电、温控和 3C 认证的产品；糖尿病感觉减退、皮肤破损或行动不便者慎用，避免低温烫伤；别整夜通电。' },
+    { id: 'cervicalpillow', name: '艾草颈椎枕礼盒', glyph: '枕', group: 'health', cats: [1, 2], prices: ['¥59–99', '¥118–188', '¥228–338', null], aud: [3, 4, 3, 0], stats: { health: 3, practical: 4, present: 2, value: 3, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 3, box: 3, premium: 1, ship: 4 }, diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '枕头是天天用的东西，艾草颈椎枕有养生心意又不入口，送长辈或久坐同辈都算实用。',
+      warn: '选高度可调、可拆洗、正规填充的产品；艾草/乳胶过敏或颈椎病严重者先问医生；别信“根治颈椎病”宣传。' },
+    { id: 'latexpillow', name: '天然乳胶枕礼盒', glyph: '乳', group: 'home', cats: [2, 1, 3], prices: [null, '¥158–198', '¥258–398', '¥428–598'], aud: [3, 3, 4, 0], stats: { health: 3, practical: 4, present: 3, value: 2, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 2, box: 4, premium: 3, ship: 3 }, diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '乳胶枕支撑好、颜值也够，礼盒装体面，适合送睡眠浅的长辈或常加班的同辈。',
+      warn: '乳胶过敏、气味敏感者慎选；枕头高度和软硬因人而异，选带试睡/退换和乳胶含量标识的正规品牌。' },
+    { id: 'blanket', name: '羊毛被礼盒', glyph: '被', group: 'home', cats: [2, 3], prices: [null, '¥168–198', '¥258–398', '¥428–698'], aud: [3, 3, 3, 0], stats: { health: 1, practical: 4, present: 4, value: 2, safe: 5, fun: 0, shelf: 5, fresh: 0, simple: 1, box: 4, premium: 3, ship: 3 }, diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '冬被是实打实的保暖大件，礼盒装看着有分量，适合送关系近的长辈或乔迁的同辈。',
+      warn: '先确认尺寸（1.5m/1.8m 床）和对方需要的厚度；看羊毛含量与安全类别，气味刺鼻的别买；受潮后要晾晒。' },
+    { id: 'electricblanket', name: '定时电热毯礼盒', glyph: '毯', group: 'home', cats: [2, 1], prices: [null, '¥128–198', '¥228–398', '¥428–598'], aud: [3, 4, 2, 0], stats: { health: 2, practical: 5, present: 2, value: 3, safe: 3, fun: 0, shelf: 5, fresh: 0, simple: 3, box: 3, premium: 2, ship: 3 }, diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '电热毯是冬天实打实的刚需，给怕冷的长辈很贴心，预算中等也能买到带定时保护的礼盒。',
+      warn: '必须选 3C 认证、带定时和过热保护的品牌；糖尿病周围神经病变、行动不便或感觉迟钝者慎用，别整夜开；用前检查线路。' },
+    { id: 'humidifier', name: '静音加湿器礼盒', glyph: '湿', group: 'home', cats: [2, 1, 3], prices: [null, '¥118–188', '¥228–358', null], aud: [2, 3, 4, 1], stats: { health: 2, practical: 4, present: 3, value: 2, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 2, box: 3, premium: 2, ship: 3 }, diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '冬天开暖气、空调房间干，加湿器是看得见的舒适好物，送同辈或长辈都实用。',
+      warn: '选带缺水断电、容量合适且好清洗的款式；水箱每天换水、定期清洁，别乱加精油；呼吸道敏感或对湿度敏感者先确认。' },
+    { id: 'airfryer', name: '可视化空气炸锅礼盒', glyph: '锅', group: 'home', cats: [2, 3], prices: [null, '¥158–198', '¥238–398', '¥428–668'], aud: [2, 1, 4, 0], stats: { health: 2, practical: 5, present: 3, value: 2, safe: 4, fun: 1, shelf: 5, fresh: 0, simple: 1, box: 3, premium: 2, ship: 2 }, diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '空气炸锅是年轻同辈和小家庭的高频厨房电器，做少油小吃方便，礼盒装也有面子。',
+      warn: '先确认对方厨房有位置、是否已有一台；选 3C 认证、带可视窗和易清洗炸篮的正规品牌；容量别盲买太大，快递可能较大件。' },
+    { id: 'blender', name: '破壁机/豆浆机礼盒', glyph: '浆', group: 'health', cats: [2, 1], prices: [null, null, '¥238–398', '¥428–698'], aud: [4, 4, 3, 0], stats: { health: 4, practical: 4, present: 4, value: 2, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 1, box: 4, premium: 4, ship: 2 }, diet: 'free', kidOnly: false, fragile: true, medical: false,
+      why: '打豆浆、米糊、果蔬汁都用得上，送注重早餐的长辈很实用，功能比单一家电更全。',
+      warn: '选大品牌、带防溢/过热保护和正规售后的款式；噪音和清洗是常见槽点，先确认对方能接受；机器重，快递要加固。' },
+    { id: 'cookware', name: '不粘锅具套装礼盒', glyph: '釜', group: 'home', cats: [2, 3], prices: [null, '¥158–198', '¥228–398', '¥428–698'], aud: [4, 3, 4, 0], stats: { health: 1, practical: 4, present: 4, value: 3, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 1, box: 4, premium: 4, ship: 2 }, diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '锅具是乔迁、新婚和新年换新的应景礼，礼盒有分量，送关系近的长辈或同辈很实用。',
+      warn: '先确认对方灶具类型（燃气/电磁炉通用）和是否缺锅；选正规品牌、涂层标识清楚，别买三无不粘锅；锅具重，寄送注意包装。' },
+    { id: 'towels', name: 'A类纯棉毛巾浴巾礼盒', glyph: '浴', group: 'home', cats: [2, 3], prices: ['¥59–99', '¥108–168', '¥228–298', null], aud: [3, 4, 2, 0], stats: { health: 0, practical: 4, present: 2, value: 4, safe: 5, fun: 0, shelf: 5, fresh: 0, simple: 4, box: 3, premium: 1, ship: 5 }, diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '毛巾浴巾是家家要换的消耗品，不挑忌口、不怕寄，百元内也能买到体面的纯棉礼盒。',
+      warn: '认准 A 类安全标准和 100% 棉成分，深色第一次洗会掉色；别买无标签、有刺鼻气味的低价货，建议 3 个月换一次。' },
+    /* —— 扩展礼物库：第 50–60 款 —— */
+    { id: 'handcream', name: '护手霜礼盒', glyph: '润', group: 'pretty', cats: [3, 2], prices: ['¥49–89', '¥108–168', '¥228–298', null], aud: [2, 2, 4, 0], stats: { health: 1, practical: 3, present: 4, value: 3, safe: 4, fun: 0, shelf: 5, fresh: 0, simple: 2, box: 4, premium: 2, ship: 4 }, diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '护手霜是冬天高频消耗的小体面，礼盒颜值高、价格好控制，送同辈或女性长辈都不出错。',
+      warn: '香味和滋润度很私人，选正规品牌、保质期新的；敏感肌避开浓香和酒精靠前配方；别买三无“大牌平替”，用后不适立即停用。' },
+    { id: 'calendar', name: '文创新年日历礼盒', glyph: '历', group: 'pretty', cats: [3, 2], prices: ['¥59–99', '¥108–178', '¥228–338', null], aud: [2, 3, 4, 2], stats: { health: 0, practical: 2, present: 5, value: 2, safe: 5, fun: 1, shelf: 5, fresh: 0, simple: 2, box: 4, premium: 3, ship: 4 }, diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '文创日历有年味、有文化感，放在桌上天天看得见，送同辈或长辈都显得用心。',
+      warn: '确认年份和装帧版本，别买错年；选官方/正规渠道，盗版印刷粗糙；若送长辈，选字大、排版清楚的版本。' },
+    { id: 'pen', name: '品牌钢笔礼盒', glyph: '笔', group: 'pretty', cats: [3, 2], prices: [null, '¥128–198', '¥228–398', '¥428–598'], aud: [2, 3, 4, 1], stats: { health: 0, practical: 3, present: 4, value: 2, safe: 5, fun: 0, shelf: 5, fresh: 0, simple: 2, box: 4, premium: 3, ship: 4 }, diet: 'free', kidOnly: false, fragile: false, medical: false,
+      why: '钢笔礼盒有“认真写字”的心意，送还在写字的长辈、备考或上班的同辈都体面，耐放不过时。',
+      warn: '选正规品牌和官方渠道，验真假；先确认对方平时写不写字、习惯粗细；墨水/上墨器是否配套问清楚，别为过度包装买单。' },
+    { id: 'flower', name: '年宵花礼盒（银柳/蝴蝶兰）', glyph: '花', group: 'pretty', cats: [3, 2], prices: ['¥69–99', '¥118–198', '¥228–398', '¥428–698'], aud: [3, 3, 3, 1], stats: { health: 0, practical: 1, present: 5, value: 1, safe: 3, fun: 1, shelf: 1, fresh: 4, simple: 1, box: 4, premium: 4, ship: 1 }, diet: 'free', kidOnly: false, fragile: true, medical: false,
+      why: '银柳、蝴蝶兰一摆就有年味，拍照好看、上门提着喜庆，适合送讲究氛围的长辈或同辈。',
+      warn: '鲜花绿植怕冻怕压，只建议同城或上门送，别走普通快递；先确认对方家里有位置、无花粉过敏/宠物误食风险，附上养护说明。' },
+    { id: 'kidsbottle', name: '儿童吸管保温杯礼盒', glyph: '童', group: 'home', cats: [2, 3], prices: ['¥59–99', '¥108–168', '¥228–298', null], aud: [0, 0, 0, 5], stats: { health: 1, practical: 5, present: 3, value: 3, safe: 5, fun: 3, shelf: 5, fresh: 0, simple: 3, box: 4, premium: 1, ship: 4 }, diet: 'free', kidOnly: true, fragile: false, medical: false,
+      why: '儿童保温杯是上学、出门的高频刚需，比零食耐放，选防漏好清洗的款，家长也省心。',
+      warn: '选 316/304 不锈钢、食品级吸管和防漏设计，按年龄选容量；别装过烫开水防喷溅，吸管配件定期更换。' },
+    { id: 'kidsbag', name: '儿童护脊书包礼盒', glyph: '包', group: 'home', cats: [2, 3], prices: [null, '¥128–198', '¥228–398', null], aud: [0, 0, 0, 5], stats: { health: 2, practical: 5, present: 3, value: 2, safe: 4, fun: 2, shelf: 5, fresh: 0, simple: 1, box: 3, premium: 2, ship: 3 }, diet: 'free', kidOnly: true, fragile: false, medical: false,
+      why: '书包是开学和拜年的实用大件，护脊、反光条这些细节家长很买账，比普通玩具更经用。',
+      warn: '先问孩子年级、身高和喜欢的颜色，选轻量护脊、有反光条和正规检测的书包；别买过重、异味大的低价款。' },
+    { id: 'science', name: '儿童科学实验套装', glyph: '科', group: 'home', cats: [2, 3], prices: [null, '¥118–178', '¥228–338', '¥428–598'], aud: [0, 0, 0, 5], stats: { health: 0, practical: 3, present: 3, value: 3, safe: 4, fun: 5, shelf: 5, fresh: 0, simple: 2, box: 4, premium: 2, ship: 4 }, diet: 'free', kidOnly: true, fragile: false, medical: false,
+      why: '科学小实验套装能动手又能消耗精力，比纯摆件耐玩，家长通常也愿意让孩子少看屏幕。',
+      warn: '按年龄选难度，认准 3C/实验安全标识；化学实验需家长陪同，小零件防误吞；别买无说明、无厂家的三无套装。' },
+    { id: 'rcCar', name: '儿童遥控车/轨道玩具', glyph: '遥', group: 'home', cats: [2, 3], prices: ['¥69–99', '¥118–188', '¥228–338', '¥428–598'], aud: [0, 0, 0, 5], stats: { health: 0, practical: 1, present: 4, value: 3, safe: 4, fun: 5, shelf: 5, fresh: 0, simple: 2, box: 4, premium: 2, ship: 3 }, diet: 'free', kidOnly: true, fragile: false, medical: false,
+      why: '遥控车、轨道玩具是大人都忍不住上手玩两下的快乐礼，包装热闹，小朋友拆开就有惊喜。',
+      warn: '认准 3C 认证和适龄标识，小零件防误吞；问清家长是否介意噪音/占地，充电玩具选带保护板的品牌，别买三无充电器。' },
+    { id: 'puzzle', name: '儿童拼图/桌游礼盒', glyph: '拼', group: 'home', cats: [2, 3], prices: ['¥49–89', '¥108–168', '¥228–328', null], aud: [0, 0, 0, 5], stats: { health: 0, practical: 3, present: 3, value: 3, safe: 5, fun: 5, shelf: 5, fresh: 0, simple: 3, box: 3, premium: 1, ship: 4 }, diet: 'free', kidOnly: true, fragile: false, medical: false,
+      why: '拼图和亲子桌游能玩很久，不挑忌口、不怕放，送小朋友比甜食更让家长放心。',
+      warn: '按年龄选片数/难度，低龄儿童避开小零件防误吞；选无毒环保印刷、3C 认证产品，别买有刺鼻气味的低价拼图。' },
+    { id: 'books', name: '儿童绘本/阅读礼盒', glyph: '书', group: 'home', cats: [2, 3], prices: ['¥59–99', '¥108–168', '¥228–328', null], aud: [0, 0, 0, 5], stats: { health: 0, practical: 4, present: 3, value: 4, safe: 5, fun: 2, shelf: 5, fresh: 0, simple: 3, box: 3, premium: 1, ship: 3 }, diet: 'free', kidOnly: true, fragile: false, medical: false,
+      why: '精选绘本礼盒有“送知识”的心意，家长普遍认可，耐放又能反复读，预算高低都有得选。',
+      warn: '按年龄选绘本（低幼选纸板书/圆角），选正版出版社、环保油墨，别买盗版味大的；套装不必贪多，先看孩子兴趣。' },
+    { id: 'roller', name: '儿童轮滑鞋/护具礼盒', glyph: '轮', group: 'home', cats: [2, 3], prices: [null, '¥158–198', '¥228–398', '¥428–598'], aud: [0, 0, 0, 5], stats: { health: 3, practical: 3, present: 3, value: 2, safe: 3, fun: 5, shelf: 5, fresh: 0, simple: 1, box: 3, premium: 2, ship: 2 }, diet: 'free', kidOnly: true, fragile: false, medical: false,
+      why: '轮滑鞋是“大件快乐”，适合预算 100 元以上、想送运动类礼物的场景，护具一起送更显细心。',
+      warn: '必须按孩子脚长选码并确认可退换，认准 3C 认证；头盔、护膝护腕一起配齐；别买尺码偏大太多的“长大再穿”。' }
+  ];
+  /* ================= 推荐算法 ================= */
+  function parsePrice(text) {
+    const m = /¥(\d+)–(\d+)/.exec(text || '');
+    return m ? [Number(m[1]), Number(m[2])] : null;
+  }
+
+  function dietRules(a) {
+    const noSweet = a[3] === 0 || a[9] === 0;
+    const other = a[3] === 1;
+    const q4Unclear = a[3] === 3;
+    const hasCondition = a[9] === 0;
+    const q10Unclear = a[9] === 2;
+    const unclear = q4Unclear || q10Unclear;
+    return {
+      noSweet, other, q4Unclear, hasCondition, q10Unclear, unclear,
+      // 生鲜水果：不要长保质期；有其他忌口不送；有基础问题时只在明确想要新鲜短保时保留
+      fruitAllowed: a[10] !== 0 && !other && (!hasCondition || a[10] === 1)
+    };
+  }
+
+  function isAllowed(item, a) {
+    const aud = a[1];
+    const rules = dietRules(a);
+    if (!item.prices[a[0]]) return false;
+    if (aud !== 3 && item.kidOnly) return false;
+    if (aud === 3 && item.aud[3] < 2) return false;
+    if (item.stats.fresh >= 4 && a[10] === 0) return false; // 明确要长保质期时，不推生鲜和年宵花
+    if (a[7] === 1 && item.fragile) return false; // 纯快递寄送不推陶瓷、玻璃等易碎款
+    if (item.medical && !(a[3] === 2 && a[9] === 1)) return false;
+
+    const sweetOk = a[3] === 2 && a[9] === 1;
+    if (item.diet === 'sweet' && !sweetOk) return false;
+    if (item.diet === 'savory' && !(a[3] !== 1 && a[3] !== 3 && a[9] === 1)) return false;
+    if (item.diet === 'fruit' && !rules.fruitAllowed) return false;
+    return true;
+  }
+
+  function scoreGift(item, a) {
+    const s = item.stats;
+    const rules = dietRules(a);
+    const aud = a[1];
+
+    // 人群基础分
+    let score = item.aud[aud] * 9 - 12;
+    // 礼物偏好
+    if (item.cats.includes(a[2])) score += 26;
+
+    // Q6 是否注重养生
+    if (a[5] === 0) score += s.health * 4;
+    else if (a[5] === 1) score += s.health * 2;
+    else if (a[5] === 2) score -= s.health * 2.2;
+    else score += s.health * 0.3;
+
+    // Q5 朴实 / 体面 / 高端 / 性价比
+    if (a[4] === 0) score += s.practical * 2.2 + s.simple * 2 - s.premium * 1.5 + s.value;
+    else if (a[4] === 1) score += s.present * 2 + s.box * 1.5 + s.practical;
+    else if (a[4] === 2) score += s.premium * 3 + s.present * 2 + s.box;
+    else score += s.value * 3 + s.practical - s.premium * 1.5;
+
+    // Q9 包装偏好
+    if (a[8] === 0) score += s.simple * 2.5 - s.box - s.premium;
+    else if (a[8] === 1) score += s.box * 2.5 + s.present * 1.5 - s.simple * 0.5;
+
+    // Q12 核心诉求
+    if (a[11] === 0) score += s.safe * 3 + s.present * 0.5;
+    else if (a[11] === 1) score += s.value * 3 - s.premium;
+    else if (a[11] === 2) score += s.practical * 3 + s.health * 0.5;
+    else score += s.present * 3 + s.premium * 2 + s.box * 1.5;
+
+    // Q8 上门 / 快递 / 都有可能
+    if (a[7] === 0) score += s.present * 1.5 + s.box * 0.8 + s.fresh * 1.2;
+    else if (a[7] === 1) score += s.ship * 2 - (item.fragile ? 13 : 0) - s.fresh * 2.5;
+    else score += s.ship * 0.8 - (item.fragile ? 5 : 0) - s.fresh * 1.2;
+
+    // Q11 保质期偏好（生鲜在长保偏好下已被 isAllowed 排除）
+    if (a[10] === 0) score += s.shelf * 3;
+    else if (a[10] === 1) score += s.fresh * 7 - s.shelf * 0.6;
+    else score += s.shelf * 0.4;
+
+    // Q4 / Q10 忌口与基础问题
+    if (item.diet === 'free' && (rules.noSweet || rules.other || rules.hasCondition || rules.unclear)) {
+      score += 8 + s.safe * 1.5;
+    }
+    if (item.diet === 'label') {
+      if (rules.other) score -= 9;
+      else if (rules.unclear) score -= 4;
+      else if (rules.hasCondition) score -= 2;
+    }
+    if (item.diet === 'fruit') {
+      if (rules.hasCondition) score -= 12;
+      else if (rules.unclear) score -= 3;
+    }
+
+    // Q7 家里有小朋友（非送小孩场景）：易碎品减分
+    if (a[6] === 0 && aud !== 3 && item.fragile) score -= 3;
+
+    return score;
+  }
+
+  function computeResult(a) {
+    const pool = GIFTS
+      .filter(function (g) { return isAllowed(g, a); })
+      .map(function (g) { return { g: g, score: scoreGift(g, a) }; });
+
+    pool.sort(function (x, y) {
+      return y.score - x.score || x.g.id.localeCompare(y.g.id);
+    });
+
+    const picked = [];
+    // 明确想要新鲜短保时，确保清单里有一款当季水果
+    if (a[10] === 1) {
+      const fruitIdx = pool.findIndex(function (p) { return p.g.id === 'fruit'; });
+      if (fruitIdx !== -1) picked.push(pool.splice(fruitIdx, 1)[0]);
+    }
+    while (picked.length < 4 && pool.length) {
+      let bestIdx = 0;
+      let bestEff = -Infinity;
+      for (let i = 0; i < pool.length; i++) {
+        const cand = pool[i];
+        const sameGroup = picked.filter(function (p) { return p.g.group === cand.g.group; }).length;
+        const eff = cand.score - sameGroup * 7.5 - (sameGroup >= 2 ? 3 : 0);
+        if (eff > bestEff) { bestEff = eff; bestIdx = i; }
+      }
+      picked.push(pool.splice(bestIdx, 1)[0]);
+    }
+    picked.sort(function (x, y) { return y.score - x.score || x.g.id.localeCompare(y.g.id); });
+
+    return {
+      picks: picked.map(function (p) { return p.g; }),
+      scores: picked.map(function (p) { return Math.round(p.score); })
+    };
+  }
+
+  /* ================= 文案生成 ================= */
+  const PERSONAS = [
+    { title: '稳妥不出错' },
+    { title: '把钱花在刀刃上' },
+    { title: '实用常相伴' },
+    { title: '体面有年味' }
+  ];
+
+  function dietStatus(a) {
+    const r = dietRules(a);
+    if (r.other) return '有其他忌口 · 已避开入口雷区';
+    if (r.noSweet && r.hasCondition) return '不吃甜 + 基础问题 · 已避开高糖高盐';
+    if (r.noSweet) return '不吃甜 / 控糖 · 已避开甜食';
+    if (r.hasCondition) return '有基础问题 · 已避开高糖高盐';
+    if (r.unclear) return '情况不清楚 · 优先稳妥款';
+    return '无忌口 · 口味可以放开选';
+  }
+
+  function buildReason(item, price, a) {
+    const s = item.stats;
+    const r = dietRules(a);
+    const aud = AUDIENCE[a[1]];
+    const bits = [];
+
+    if (item.cats.includes(a[2])) bits.push('正好对上你想选的「' + CATS[a[2]].short + '」');
+    if (item.aud[a[1]] >= 3) bits.push(aud.who + '很合适');
+
+    if (a[11] === 0 && s.safe >= 4) bits.push('经典款不容易翻车');
+    else if (a[11] === 1 && s.value >= 4) bits.push('性价比在线');
+    else if (a[11] === 2 && s.practical >= 4) bits.push('对方会经常用到');
+    else if (a[11] === 3 && s.present >= 4) bits.push('拿得出手');
+
+    if (a[10] === 1 && s.fresh >= 3) bits.push('当季新鲜');
+    else if (a[10] === 0 && s.shelf >= 4) bits.push('耐存放');
+
+    if (a[7] === 1 && s.ship >= 4) bits.push('寄送不怕折腾');
+    else if (a[7] === 0 && s.present >= 4) bits.push('上门提着体面');
+
+    if (a[8] === 1 && s.box >= 4) bits.push('精致礼盒');
+    else if (a[8] === 0 && s.simple >= 4) bits.push('包装简单实惠');
+
+    if (a[5] <= 1 && s.health >= 4) bits.push('贴合对方的养生习惯');
+    if ((r.noSweet || r.other || r.hasCondition || r.unclear) && item.diet === 'free') bits.push('不入口，避开忌口雷区');
+
+    let lead = '价格 ' + price + '，符合你选的「' + BUDGETS[a[0]].name + '」预算';
+    if (bits.length) lead += '，' + bits.slice(0, 2).join('，');
+    return lead + '。' + item.why;
+  }
+
+  function buildWarn(item, a) {
+    const r = dietRules(a);
+    let extra = '';
+    if (item.diet === 'label') {
+      if (r.other) extra = '对方有其他忌口：下单前先确认具体忌口，并核对配料表。';
+      else if (r.unclear) extra = '忌口或基础情况还不清楚：先问清再买，入口前务必确认配料表。';
+      else if (r.hasCondition) extra = '对方有基础问题：优先选无糖/低盐、配料表简单的款式，必要时先问医生。';
+      else if (r.noSweet) extra = '不吃甜/需要控糖：认准原味、无添加糖款，先看配料表。';
+    } else if (item.diet === 'fruit' && r.unclear) {
+      extra = '基础情况还不清楚：先确认对方有没有控糖等要求，再选低糖水果。';
+    }
+    return extra ? item.warn + ' ' + extra : item.warn;
+  }
+
+  function buildTags(item, a) {
+    const s = item.stats;
+    const r = dietRules(a);
+    const tags = ['预算内'];
+    const restricted = r.noSweet || r.other || r.hasCondition || r.unclear;
+
+    if (item.diet === 'free' && restricted) tags.push('不入口更稳');
+    if (a[10] === 1 && s.fresh >= 3) tags.push('新鲜短保');
+    else if (a[10] === 0 && s.shelf >= 4) tags.push('耐存放');
+    if (a[7] === 1 && s.ship >= 4) tags.push('寄送友好');
+    if (a[8] === 1 && s.box >= 4) tags.push('精致礼盒');
+    else if (a[8] === 0 && s.simple >= 4) tags.push('简单实惠');
+    if (a[11] === 0 && s.safe >= 4) tags.push('稳妥款');
+    else if (a[11] === 1 && s.value >= 4) tags.push('性价比高');
+    else if (a[11] === 2 && s.practical >= 4) tags.push('常用实用');
+    else if (a[11] === 3 && s.present >= 4) tags.push('拿得出手');
+    if (a[5] <= 1 && s.health >= 4) tags.push('养生向');
+    if (a[1] === 3 && s.fun >= 4) tags.push('小朋友喜欢');
+    else if (a[1] !== 3 && item.aud[a[1]] >= 4) tags.push('很对路');
+    return tags.slice(0, 3);
+  }
+
+  function buildThinking(a) {
+    const r = dietRules(a);
+    const bits = [];
+    bits.push('预算控制在 ' + BUDGETS[a[0]].short + '，优先按「' + CATS[a[2]].name + '」挑，所有推荐都在区间内');
+
+    if (r.other) bits.push('对方有其他忌口，入口类只保留配料表简单、方便核对的常规款，非入口好物优先');
+    else if (r.hasCondition) bits.push('对方有高血压/糖尿病这类基础问题，高糖、高盐腌腊和药食同源类已避开');
+    else if (r.noSweet) bits.push('不吃甜/控糖，糕点、蜂蜜、阿胶、燕窝和甜味零食全部避开，用无糖款和不入口好物顶上');
+    else if (r.unclear) bits.push('忌口和基础情况还不清楚，高糖、高盐和药食同源类先排除，优先不入口或配料简单的款');
+    else bits.push('对方无忌口、基础情况清楚，口味和体面可以兼顾');
+
+    if (a[11] === 0) bits.push('首要诉求是稳妥，优先认知度高、老少都能接受的经典款');
+    else if (a[11] === 1) bits.push('你更看重性价比，同档里优先实用、价格实在的款');
+    else if (a[11] === 2) bits.push('你希望对方经常用得到，高频日用品和消耗品排在前面');
+    else bits.push('你要好看拿得出手，礼盒颜值和体面感权重最高');
+
+    if (a[7] === 1) bits.push('快递寄送，易碎、生鲜和偏重款已降权');
+    else if (a[7] === 0 && a[10] === 1) bits.push('上门当面送，当季新鲜和礼盒体面都加分');
+
+    return bits.join('；') + '。';
+  }
+
+  function buildTips(a) {
+    const r = dietRules(a);
+    const aud = a[1];
+    const pref = a[2];
+    const tips = [];
+    function add(t) { if (t && tips.indexOf(t) === -1) tips.push(t); }
+
+    if (r.other) add('对方有其他忌口（海鲜、坚果、乳糖、麸质等都可能）：入口礼下单前先问清具体忌口并核对配料表；拿不准就换居家实用款。');
+    else if (r.hasCondition) add('对方有高血压/糖尿病这类基础问题：腊味、蜜饯、含糖滋补品和“降三高”保健品都别送，也别劝“吃一点没事”。');
+    else if (r.noSweet) add('不吃甜/需要控糖：除了糕点、蜂蜜、阿胶、燕窝，酱料、含糖麦片、果脯蜜饯也要留意配料表。');
+    else if (r.unclear) add('基础病/忌口还不清楚：先侧面问清“能不能吃糖、有没有忌口”，比到现场才发现更稳。');
+
+    if (a[7] === 1) add('快递寄送：优先选耐运输、真空或硬盒包装，避开陶瓷、玻璃和短保生鲜；下单前确认春节停运与收货时间。');
+    else if (a[10] === 1) add('生鲜水果/短保食品：上门前 1–2 天再提货，别提前久放；车厘子等娇贵水果注意冷链和磕碰。');
+
+    if (aud === 3) {
+      add('送小朋友：先问年龄和家长意见，认准 3C 认证与适龄标识；别送滋补品、含酒精零食或小颗粒糖果。');
+      if (pref === 1) add('给小朋友不必上阿胶、参类、燕窝等滋补品，护眼、运动、益智和纯牛奶类更合适。');
+    } else if (a[6] === 0) {
+      add(a[7] === 1
+        ? '对方家里有小朋友：可以在包裹里加一盒少糖零食或小积木，孩子开心，主礼仍按预算走。'
+        : '对方家里有小朋友：上门时顺手带一盒少糖零食或小积木，孩子开心，主礼仍按预算走。');
+    } else if (a[6] === 2) {
+      add('不确定对方家里有没有小朋友：备一份小文具或小零食，有孩子时拿得出手，没有也不尴尬。');
+    }
+
+    if (a[11] === 0) add('稳妥优先：选大品牌、正规渠道并保留小票，礼盒看生产日期，临近保质期的再便宜也别买。');
+    else if (a[11] === 1) add('性价比优先：多对比年货节和商超活动，看内容物净含量，别为“豪华空壳”包装买单。');
+    else if (a[11] === 2) add('常用优先：先想对方家里缺什么、会不会重复，别送已经有一堆的小家电。');
+    else add('好看拿得出手：礼盒颜色选红/金/米白更稳，到货先检查盒角是否压皱；手写一张小卡片，比再加预算加分。');
+
+    if (a[8] === 1 && tips.length < 4) add('精致礼盒：别为拆完就丢的过度包装买单，把预算放在内容物和质感上；快递到货先检查礼盒是否压坏。');
+    if (aud === 0 && a[5] <= 1) add('送长辈别买操作复杂的智能设备；字大、好拿、售后方便，比“高科技”更加分。');
+    if (aud === 2) add('送同辈不必硬撑贵重，选好看好吃或能常用的，附一张手写小卡片比加价更有效。');
+
+    add('认准正规商超、品牌旗舰店或自营渠道，别买无厂名厂址、无生产日期的散装年货。');
+    add('拿不准喜好时，优先“吃得完、用得上、不占地方”的礼物；预算内加一张手写小卡片，比超预算更体面。');
+    if (tips.length < 4) add('礼盒送到手先检查封口、生产日期和盒角；保留购物凭证，万一对方忌口或买重了也方便退换。');
+    return tips.slice(0, 4);
+  }
+
+  function buildResultHTML(res, a) {
+    const b = BUDGETS[a[0]];
+    const aud = AUDIENCE[a[1]];
+    const chips = [
+      '预算 ' + b.name,
+      aud.who,
+      '偏好 ' + CATS[a[2]].name,
+      dietStatus(a),
+      a[7] === 0 ? '上门当面送' : a[7] === 1 ? '快递寄送' : '上门/寄送都行'
+    ];
+    if (a[8] !== 2) chips.push(a[8] === 0 ? '包装简单实惠' : '包装精致礼盒');
+
+    const chipsHtml = chips.map(function (t, i) {
+      return '<span class="tag' + (i === 3 ? ' red' : '') + '">' + t + '</span>';
+    }).join('');
+
+    const cardsHtml = res.picks.map(function (g, i) {
+      const price = g.prices[a[0]];
+      const tags = buildTags(g, a).map(function (t) { return '<span class="mini-tag">' + t + '</span>'; }).join('');
+      const badge = i === 0 ? '首选推荐' : '备选 0' + (i + 1);
+      return [
+        '<article class="gift-card' + (i === 0 ? ' top' : '') + '">',
+        '  <div class="gift-top">',
+        '    <div class="gift-seal" aria-hidden="true">' + g.glyph + '</div>',
+        '    <div class="gift-main">',
+        '      <div class="gift-meta"><span class="gift-badge">' + badge + '</span><span class="gift-price">约 ' + price + '</span></div>',
+        '      <h4 class="gift-name">' + g.name + '</h4>',
+        '    </div>',
+        '  </div>',
+        '  <div class="mini-tags">' + tags + '</div>',
+        '  <div class="info-block"><span class="block-label">为什么适合</span><p>' + buildReason(g, price, a) + '</p></div>',
+        '  <div class="warn-block"><span class="block-label">避雷提醒</span><p>' + buildWarn(g, a) + '</p></div>',
+        '</article>'
+      ].join('');
+    }).join('');
+
+    const tipsHtml = buildTips(a).map(function (t) { return '<li>' + t + '</li>'; }).join('');
+
+    return [
+      '<section class="card result-card">',
+      '  <p class="eyebrow">你的专属送礼方案</p>',
+      '  <h2 class="result-title"><span>' + PERSONAS[a[11]].title + '</span><span class="title-tail"> · ' + aud.who + '礼单</span></h2>',
+      '  <p class="result-sub">按 12 道题的回答，从 ' + GIFTS.length + ' 款常见礼物里筛出 4 件，全部落在你的预算内。</p>',
+      '  <div class="tag-row">' + chipsHtml + '</div>',
+      '  <div class="reason-box"><span class="block-label">搭配思路</span><p>' + buildThinking(a) + '</p></div>',
+      '</section>',
+      '<div class="gift-head"><h3>精选 4 件</h3><span>按匹配度排序 · 均在预算内</span></div>',
+      '<div class="result-grid">' + cardsHtml + '</div>',
+      '<section class="card tips-card"><h3>送礼小贴士</h3><ul class="tips-list">' + tipsHtml + '</ul></section>',
+      '<button type="button" class="restart-btn" id="restartBtn">重新测一测</button>'
+    ].join('');
+  }
+
+  const API = {
+    QUESTIONS: QUESTIONS, BUDGETS: BUDGETS, AUDIENCE: AUDIENCE, CATS: CATS, GIFTS: GIFTS,
+    computeResult: computeResult, isAllowed: isAllowed, scoreGift: scoreGift,
+    parsePrice: parsePrice, dietRules: dietRules, buildTips: buildTips, buildResultHTML: buildResultHTML
+  };
+  if (typeof window !== 'undefined') window.__giftTest = API;
+  if (typeof document === 'undefined') return;
+
+  /* ================= 页面交互 ================= */
+  const quizSection = document.getElementById('quizSection');
+  const resultView = document.getElementById('resultView');
+  const qCategory = document.getElementById('qCategory');
+  const qCurrent = document.getElementById('qCurrent');
+  const progressTrack = document.getElementById('progressTrack');
+  const questionText = document.getElementById('questionText');
+  const questionHint = document.getElementById('questionHint');
+  const optionsEl = document.getElementById('options');
+  const backBtn = document.getElementById('backBtn');
+
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  const state = { current: 0, answers: new Array(QUESTIONS.length).fill(null), locked: false, timer: null };
+
+  function buildProgress() {
+    let html = '';
+    for (let i = 0; i < QUESTIONS.length; i++) html += '<span class="progress-seg"></span>';
+    progressTrack.innerHTML = html;
+  }
+
+  function renderQuestion() {
+    const q = QUESTIONS[state.current];
+    qCategory.textContent = q.cat;
+    qCurrent.textContent = String(state.current + 1).padStart(2, '0');
+    progressTrack.setAttribute('aria-valuenow', String(state.current + 1));
+
+    const segs = progressTrack.children;
+    for (let i = 0; i < segs.length; i++) {
+      segs[i].className = 'progress-seg' + (i < state.current ? ' done' : i === state.current ? ' current' : '');
+    }
+
+    questionText.textContent = q.q;
+    questionHint.textContent = q.hint;
+    optionsEl.innerHTML = '';
+
+    q.options.forEach(function (text, idx) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const selected = state.answers[state.current] === idx;
+      btn.className = 'option' + (selected ? ' selected' : '');
+      btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      btn.innerHTML = '<span class="opt-letter">' + LETTERS[idx] + '</span><span class="opt-text">' + text + '</span>';
+      btn.addEventListener('click', function () { choose(idx); });
+      optionsEl.appendChild(btn);
+    });
+
+    backBtn.disabled = state.current === 0;
+  }
+
+  function choose(idx) {
+    if (state.locked) return;
+    state.locked = true;
+    state.answers[state.current] = idx;
+
+    const opts = optionsEl.children;
+    for (let i = 0; i < opts.length; i++) {
+      const on = i === idx;
+      opts[i].classList.toggle('selected', on);
+      opts[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    clearTimeout(state.timer);
+    state.timer = setTimeout(function () {
+      state.locked = false;
+      if (state.current < QUESTIONS.length - 1) {
+        state.current += 1;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }, 170);
+  }
+
+  function showResult() {
+    const res = computeResult(state.answers);
+    resultView.innerHTML = buildResultHTML(res, state.answers);
+    quizSection.hidden = true;
+    resultView.hidden = false;
+    window.scrollTo(0, 0);
+    const restartBtn = document.getElementById('restartBtn');
+    if (restartBtn) restartBtn.addEventListener('click', restart);
+  }
+
+  function restart() {
+    clearTimeout(state.timer);
+    state.locked = false;
+    state.current = 0;
+    state.answers = new Array(QUESTIONS.length).fill(null);
+    resultView.hidden = true;
+    resultView.innerHTML = '';
+    quizSection.hidden = false;
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+
+  backBtn.addEventListener('click', function () {
+    if (state.current === 0) return;
+    clearTimeout(state.timer);
+    state.locked = false;
+    state.current -= 1;
+    renderQuestion();
+  });
+
+  buildProgress();
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
